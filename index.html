@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método NEO IA · Aulas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Crimson+Text:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: área de membros da NEO AI — confiante, direta, feita pra assistir no celular.
+   IDEA: a mesma "sala de aula espacial" dos vídeos: céu escuro, grade neon no chão, janelas de vidro.
+   PICTURE: o player da aula aberta, grande, com a trilha dos 7 dias ao lado.
+   COLOUR and TYPE: noite #05030f, roxo #8b3dff, ciano #3ef0ff, verde de concluído #28c870; Inter + Crimson Text itálico nos destaques.
+   LAYOUT: topo com progresso → player + trilha → provas da página → os 7 dias → rodapé. */
+:root{color-scheme:dark;--bg:#05030f;--panel:rgba(30,22,62,.72);--line:rgba(170,150,255,.18);--ink:#f2efff;--mute:rgba(220,215,255,.62);--pur:#8b3dff;--cy:#3ef0ff;--ok:#28c870}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(900px 600px at 15% 10%,rgba(110,40,230,.35),transparent 60%),
+ radial-gradient(800px 600px at 90% 40%,rgba(30,120,255,.22),transparent 60%),
+ radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#fff,transparent),
+ radial-gradient(1.5px 1.5px at 40% 70%,#cfe9ff,transparent),radial-gradient(1px 1px at 85% 80%,#fff,transparent),
+ radial-gradient(1px 1px at 55% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#fff,transparent),var(--bg)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:-1;pointer-events:none;opacity:.5;
+ background:repeating-linear-gradient(90deg,rgba(139,92,255,.18) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(62,160,255,.16) 0 1px,transparent 1px 60px);
+ transform:perspective(500px) rotateX(60deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.serif{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:600}
+.neo{background:linear-gradient(90deg,#c9a4ff,#5ff3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* top */
+header{position:sticky;top:0;z-index:20;background:rgba(5,3,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;height:68px}
+.top img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 18px rgba(139,61,255,.6)}
+.brand{font-weight:800;font-size:18px;line-height:1.1}.brand small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.prog{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);white-space:nowrap}
+.pbar{width:140px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pur),var(--cy));transition:width .4s}
+/* player */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:28px 0 12px}
+.player{border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(139,61,255,.18)}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.meta{padding:20px 4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--cy);background:rgba(62,240,255,.1);border:1px solid rgba(62,240,255,.35);padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.08;margin:12px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.desc{color:var(--mute);max-width:62ch;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{appearance:none;border:0;cursor:pointer;font:700 15px Inter,sans-serif;color:#fff;min-height:46px;padding:0 20px;border-radius:14px;background:linear-gradient(90deg,#7b3dff,#2f7dff);box-shadow:0 0 24px rgba(123,61,255,.45)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.btn.done{background:rgba(40,200,112,.16);border:1px solid rgba(40,200,112,.6);box-shadow:none;color:#8ff7c0}
+.btn:focus-visible,.ls button:focus-visible,.card:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+/* playlist */
+.ls{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:84px;align-self:start}
+.ls h3{margin:6px 8px 8px;font-size:13px;font-weight:700;color:var(--mute)}
+.ls button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:14px;cursor:pointer}
+.ls button:hover{background:rgba(255,255,255,.05)}
+.ls button.on{background:rgba(123,61,255,.22);box-shadow:inset 0 0 0 1px rgba(160,124,255,.6)}
+.ls img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+.ls b{display:block;font-size:14px;line-height:1.25}.ls span{font-size:12px;color:var(--mute)}
+.ck{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:12px;color:#06210f}
+.ck.y{background:var(--ok);border-color:var(--ok)}
+/* proof */
+.band{padding:clamp(36px,5vw,72px) 0}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 26px;max-width:64ch}
+.proof{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:stretch}
+.stat{border-radius:22px;padding:26px;background:linear-gradient(160deg,#4a1fc4,#1b3ab0 65%,#0a6aa6);box-shadow:0 0 50px rgba(139,61,255,.35);display:flex;flex-direction:column;justify-content:center}
+.stat .n{white-space:nowrap;font-size:clamp(44px,5vw,60px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.stat p{margin:8px 0 0;color:rgba(255,255,255,.85)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.vir{flex:0 0 190px;scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+.vir img{display:block;width:100%;aspect-ratio:238/318;object-fit:cover}
+.vir figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:13px}
+.vir figcaption b{display:block;font-size:20px}
+.railnav{display:flex;gap:8px;margin-top:10px}
+.railnav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:18px}
+/* days */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.day{border-radius:22px;background:var(--panel);border:1px solid var(--line);padding:18px}
+.day header{all:unset;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.day header b{font-size:20px}.day header span{color:var(--mute);font-size:14px}
+.day header em{margin-left:auto;font-style:normal;font-size:13px;color:#8ff7c0}
+.card{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:10px;border-radius:16px;cursor:pointer;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-top:10px}
+.card:hover{border-color:rgba(160,124,255,.6)}
+.card img{width:130px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.card b{display:block;font-size:15px;line-height:1.25}.card p{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+footer img{width:40px;height:40px;border-radius:50%}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.ls{position:static;max-height:none}.proof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pbar{width:70px}.brand small{display:none}.card img{width:104px}.ls img{width:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pbar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <img src="img/logo.png" alt="Logo NEO AI">
+ <div class="brand">Método NEO IA<small>Área de membros · 7 dias, 14 aulas</small></div>
+ <div class="prog"><span id="pt">0 de 14</span><div class="pbar"><i id="pb"></i></div></div>
+</div></header>
+
+<main>
+ <section class="wrap stage" aria-label="Aula atual">
+  <div>
+   <div class="player"><video id="vid" controls playsinline preload="metadata"></video></div>
+   <div class="meta">
+    <span class="tag" id="mtag">Dia 1 · Aula 1</span>
+    <h1 id="mtitle">Boas-vindas e o método</h1>
+    <p class="desc" id="mdesc"></p>
+    <div class="acts">
+     <button class="btn ghost" id="bprev" type="button">← Aula anterior</button>
+     <button class="btn ghost" id="bdone" type="button">Marcar como concluída</button>
+     <button class="btn" id="bnext" type="button">Próxima aula →</button>
+    </div>
+   </div>
+  </div>
+  <aside class="ls" id="ls" aria-label="Todas as aulas"></aside>
+ </section>
+
+ <section class="band" aria-labelledby="hp"><div class="wrap">
+  <h2 id="hp">Vídeos feitos com esse método <span class="serif neo">na minha página</span></h2>
+  <p class="lead">Tudo com IA: roteiro, voz e cenas, sem aparecer e só com o celular. Estes são vídeos reais da @_neoai.oficial.</p>
+  <div class="proof">
+   <div class="stat"><div class="n">83,8 mil</div><p>visualizações nos últimos 30 dias, segundo o painel do Instagram da @_neoai.oficial.</p></div>
+   <div>
+    <div class="rail" id="rail"></div>
+    <div class="railnav"><button type="button" id="rp" aria-label="Anterior">←</button><button type="button" id="rn" aria-label="Próximo">→</button></div>
+   </div>
+  </div>
+ </div></section>
+
+ <section class="band" aria-labelledby="hd" style="padding-top:0"><div class="wrap">
+  <h2 id="hd">Os 7 dias do método</h2>
+  <p class="lead">Duas aulas curtas por dia. Assiste com o celular na mão, vai fazendo junto e não pula etapa: cada aula prepara a próxima.</p>
+  <div class="days" id="days"></div>
+ </div></section>
+</main>
+
+<footer><div class="wrap"><img src="img/logo.png" alt=""><span>Método NEO IA · @_neoai.oficial</span><span style="margin-left:auto">Um vídeo por vez. Quem posta todo dia, cresce.</span></div></footer>
+
+<script>
+{
+const DAYS=['Começando','Perfil e assunto','Roteiro e voz','Criando o vídeo','Viralizando','Crescimento','Ganhando dinheiro'];
+const L=[
+ ['Boas-vindas e o método','0:45','O que você vai aprender e os 3 passos: fazer os vídeos, gerar audiência e vender o seu próprio produto.'],
+ ['Ferramentas e quanto custam','1:03','Claude e ElevenLabs: por que começar no plano gratuito e quando vale passar para o pago.'],
+ ['Perfil que transforma view em seguidor','1:13','Nome, foto, bio, link e fixados: deixe o perfil pronto antes de postar. Dica de ouro: o mesmo nome nas 4 redes.'],
+ ['Assunto que viraliza','1:10','As 3 perguntas que todo assunto precisa passar e como pedir ao Claude ideias para a semana inteira.'],
+ ['Roteiro que prende','1:10','Gancho, contexto, entrega e fechamento, e o tamanho ideal: entre 30 e 45 segundos.'],
+ ['A voz que parece gente','1:09','Como escolher a voz no ElevenLabs, gerar o áudio e ajustar escrita e pontuação até soar natural.'],
+ ['Gerando as cenas 3D com IA','1:08','Como pedir o vídeo ao Claude, mandar referência e pedir ajustes sem saber editar nada.'],
+ ['Acabamento profissional','1:07','Formato 9:16, áreas seguras, legenda palavra por palavra, 60 fps e uma capa que chama atenção.'],
+ ['Formatos que viralizam','1:09','Teste de concentração, conteúdo útil e curiosidade, e por que repetir o formato que funciona.'],
+ ['Postagem do jeito certo','1:09','Todas as redes, descrição, comentário fixado que vende, melhor horário e a primeira hora.'],
+ ['Como o algoritmo distribui','1:04','Os sinais que fazem um vídeo sair de 100 visualizações e chegar em 100 mil.'],
+ ['Métricas e constância','1:06','Visualizações, retenção e seguidores: leia os seus números e faça mais do que deu certo.'],
+ ['Seu produto e o link da bio','1:06','Afiliado ou produto próprio, a Kiwify e o caminho do vídeo até a venda.'],
+ ['Stories que vendem','1:08','A sequência prova + link para vender todo dia, e o seu próximo passo.']
+];
+const VIR=[['viral2','25,7 mil','1 minuto de olhos fechados'],['viral0','18,5 mil','Pra que lado ele gira?'],['viral1','15,3 mil','Fala a cor, não a palavra'],['viral4','9.263','Quanto tempo você segura o ar?'],['viral5','3.119','Teste de atenção'],['viral3','1.521','Teste de memória']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('neo-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('neo-done',JSON.stringify([...done]))}catch(e){}};
+let cur=0;
+const day=i=>Math.floor(i/2)+1;
+const $=id=>document.getElementById(id);
+
+function renderLists(){
+ $('ls').innerHTML=DAYS.map((d,di)=>`<h3>Dia ${di+1} · ${esc(d)}</h3>`+[0,1].map(k=>{const i=di*2+k;return `<button type="button" data-i="${i}" class="${i===cur?'on':''}"><img src="img/aula${i+1}.jpg" alt="" loading="lazy"><div><b>Aula ${i+1} · ${esc(L[i][0])}</b><span>${L[i][1]}</span></div><i class="ck ${done.has(i)?'y':''}">${done.has(i)?'✓':''}</i></button>`}).join('')).join('');
+ $('days').innerHTML=DAYS.map((d,di)=>{const n=[0,1].filter(k=>done.has(di*2+k)).length;return `<article class="day"><header><b>Dia ${di+1}</b><span>${esc(d)}</span><em>${n===2?'✓ concluído':n+'/2'}</em></header>`+[0,1].map(k=>{const i=di*2+k;return `<button type="button" class="card" data-i="${i}"><img src="img/aula${i+1}.jpg" alt="" loading="lazy"><div><b>Aula ${i+1} · ${esc(L[i][0])}${done.has(i)?' ✓':''}</b><p>${esc(L[i][2])}</p></div></button>`}).join('')+`</article>`}).join('');
+ const c=done.size;$('pt').textContent=`${c} de 14`;$('pb').style.width=(c/14*100)+'%';
+}
+function open(i,play){
+ cur=Math.max(0,Math.min(13,i));const v=$('vid');
+ v.src=`v/aula${cur+1}.mp4`;v.poster=`img/aula${cur+1}.jpg`;
+ $('mtag').textContent=`Dia ${day(cur)} · Aula ${cur+1} · ${L[cur][1]}`;$('mtitle').textContent=L[cur][0];$('mdesc').textContent=L[cur][2];
+ $('bprev').disabled=cur===0;$('bprev').style.opacity=cur===0?.4:1;$('bnext').textContent=cur===13?'Concluir o curso ✓':'Próxima aula →';
+ const b=$('bdone');b.textContent=done.has(cur)?'✓ Concluída':'Marcar como concluída';b.className='btn '+(done.has(cur)?'done':'ghost');
+ if(location.hash!=='#aula-'+(cur+1))history.replaceState(null,'','#aula-'+(cur+1));
+ renderLists();
+ if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;open(+t.dataset.i,true);document.querySelector('.stage').scrollIntoView({behavior:'smooth'});});
+$('bprev').onclick=()=>open(cur-1,true);
+$('bnext').onclick=()=>{done.add(cur);save();if(cur<13)open(cur+1,true);else open(cur,false);};
+$('bdone').onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);save();open(cur,false);};
+$('vid').addEventListener('ended',()=>{done.add(cur);save();open(cur,false);});
+$('rail').innerHTML=VIR.map(([f,n,t])=>`<figure class="vir" style="margin:0"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"><figcaption><b>👁 ${esc(n)}</b>${esc(t)}</figcaption></figure>`).join('');
+const step=d=>{const r=$('rail');r.scrollBy({left:d*204,behavior:'smooth'})};
+$('rp').onclick=()=>step(-1);$('rn').onclick=()=>step(1);
+$('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});$('rail').tabIndex=0;
+const fromHash=()=>{const m=location.hash.match(/^#aula-(\d+)$/);return m?+m[1]-1:null};
+window.addEventListener('hashchange',()=>{const h=fromHash();if(h!==null&&h!==cur)open(h,false)});
+const h=fromHash();let start=h;
+if(start===null){start=0;for(let i=0;i<14;i++){if(!done.has(i)){start=i;break}}}
+open(start,false);
+}
+</script>
+</body>
+</html>
