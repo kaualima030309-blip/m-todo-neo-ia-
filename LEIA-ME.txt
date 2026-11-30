@@ -1,15 +1,6 @@
-MÉTODO NEO IA - ÁREA DE MEMBROS (site pronto para hospedar)
+MÉTODO NEO IA - PÁGINA DE VENDAS
 
-O que tem aqui:
-- index.html  -> a página
-- img/        -> logo, capas das aulas e prints dos vídeos virais
-- v/          -> os 14 vídeos das aulas
-- package.json -> para rodar no Railway
-
-Como colocar no ar (GitHub + Railway, igual ao seu outro site):
-1. Crie um repositório novo no GitHub (ex.: metodo-neo-ia-aulas).
-2. Envie TODOS os arquivos desta pasta para o repositório (Add file > Upload files).
-3. No Railway: New Project > Deploy from GitHub repo > escolha o repositório.
-4. O Railway instala e roda sozinho (comando: npm start).
-5. Em Settings > Networking, clique em Generate Domain (ou ligue um domínio seu).
-6. Use esse link no e-mail/área de acesso da Kiwify.
+- index.html -> página de vendas (botões ligados ao checkout https://pay.kiwify.com.br/753X9ve)
+- img/       -> logo, capas das aulas e prints dos vídeos virais
+- v/aula1.mp4 -> aula 1 grátis (prévia)
+As 14 aulas completas ficam na área de membros da Kiwify.
