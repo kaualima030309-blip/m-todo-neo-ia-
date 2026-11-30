@@ -8,194 +8,185 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Crimson+Text:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: venda direta e honesta, como a própria página @_neoai.oficial fala: curta, animada, sem promessa de ganho.
-   IDEA: a vitrine da página: os vídeos reais com as views como prova, num céu neon igual ao das aulas.
-   PICTURE: um leque de 3 vídeos virais em celulares, com o selo de views, e o 83,8 mil do painel.
+/* VOICE: igual à página do Ninguém Te Contou — direta, números reais, mobile-first, sem promessa de ganho.
+   IDEA: o próprio perfil @_neoai.oficial como prova: Reels, perfil, grade e top vídeos.
+   PICTURE: um Reels em celular com o vídeo de 25,7 mil views e o selo "100% IA · sem aparecer".
    COLOUR and TYPE: noite #05030f, roxo #8b3dff, ciano #3ef0ff, verde de compra #28c870; Inter 900 + Crimson Text itálico.
-   LAYOUT: herói com preço e botão → aula grátis → para quem é → 7 dias → provas → oferta → dúvidas → chamada final. */
-:root{color-scheme:dark;--bg:#05030f;--panel:rgba(30,22,62,.72);--line:rgba(170,150,255,.18);--ink:#f2efff;--mute:rgba(220,215,255,.66);--pur:#8b3dff;--cy:#3ef0ff;--ok:#28c870}
+   LAYOUT: coluna única: herói → prova → método em 3 passos → oferta → dúvidas → chamada final → barra fixa. */
+:root{color-scheme:dark;--bg:#05030f;--panel:rgba(30,22,62,.72);--line:rgba(170,150,255,.2);--ink:#f2efff;--mute:rgba(220,215,255,.68);--pur:#8b3dff;--cy:#3ef0ff;--ok:#28c870}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}.fan{overflow:clip;overflow-clip-margin:0}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:
- radial-gradient(900px 600px at 10% 5%,rgba(110,40,230,.38),transparent 60%),
- radial-gradient(800px 600px at 95% 35%,rgba(30,120,255,.24),transparent 60%),
+html,body{overflow-x:clip}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(800px 600px at 10% 0%,rgba(110,40,230,.38),transparent 60%),
+ radial-gradient(700px 600px at 100% 40%,rgba(30,120,255,.24),transparent 60%),
  radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#fff,transparent),
  radial-gradient(1.5px 1.5px at 40% 70%,#cfe9ff,transparent),radial-gradient(1px 1px at 85% 80%,#fff,transparent),
- radial-gradient(1px 1px at 55% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#fff,transparent),var(--bg)}
+ radial-gradient(1px 1px at 55% 45%,#fff,transparent),var(--bg)}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{padding:clamp(44px,6vw,88px) 0}
+.col{max-width:620px;margin:0 auto;padding:0 18px}
+section{padding:46px 0;border-top:1px solid rgba(170,150,255,.08)}
 .serif{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:600}
 .neo{background:linear-gradient(90deg,#c9a4ff,#5ff3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 16px;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:0}
-.buy{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:16px;font:800 18px Inter,sans-serif;text-decoration:none;color:#03140a;background:linear-gradient(90deg,#28c870,#8ff7c0);box-shadow:0 0 34px rgba(40,200,112,.45);transition:transform .15s}
-.buy:hover{transform:translateY(-2px)}.buy:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
-.small{font-size:14px;color:var(--mute)}
-/* top */
-.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+h1{font-size:clamp(34px,8.6vw,50px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 14px;text-wrap:balance}
+h2{font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px}.mute{color:var(--mute)}.small{font-size:14px;color:var(--mute)}
+.buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:0 22px;border-radius:16px;font:900 18px Inter,sans-serif;text-decoration:none;color:#03140a;background:linear-gradient(90deg,#28c870,#8ff7c0);box-shadow:0 0 34px rgba(40,200,112,.45);text-align:center}
+.buy:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0}
 .top img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 20px rgba(139,61,255,.6)}
-.top b{font-size:18px}.top a.small{margin-left:auto;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:12px}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:clamp(20px,4vw,50px) 0 clamp(40px,5vw,70px)}
-.pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--cy);background:rgba(62,240,255,.08);border:1px solid rgba(62,240,255,.35);padding:6px 14px;border-radius:999px}
-.checks{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
-.checks li{display:flex;gap:12px;align-items:center;font-weight:600}
-.checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(40,200,112,.18);color:#8ff7c0;font-weight:900;font-size:14px}
-.price{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.price .v{font-size:40px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}.price .v small{font-size:18px;font-weight:700;color:var(--mute)}
-.fan{position:relative;height:clamp(380px,46vw,560px)}
-.ph{position:absolute;width:44%;aspect-ratio:238/274;border-radius:24px;overflow:hidden;border:3px solid rgba(170,150,255,.55);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 50px rgba(139,61,255,.35);background:#000}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph b{position:absolute;left:10px;bottom:10px;background:rgba(5,3,15,.82);border:1px solid rgba(62,240,255,.5);padding:5px 10px;border-radius:10px;font-size:15px;white-space:nowrap}
-.ph:nth-child(1){left:0;top:16%;transform:rotate(-8deg)}.ph:nth-child(2){left:28%;top:2%;z-index:2;width:47%}.ph:nth-child(3){right:0;top:20%;transform:rotate(8deg)}
-.stat{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);background:linear-gradient(120deg,#4a1fc4,#1b3ab0 60%,#0a6aa6);border-radius:20px;padding:16px 24px;text-align:center;box-shadow:0 0 50px rgba(139,61,255,.5);white-space:nowrap}
-.stat strong{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1;letter-spacing:-.02em}.stat span{font-size:14px;color:rgba(255,255,255,.85)}
-/* preview */
-.prev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
-.player{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 50px rgba(139,61,255,.2);background:#000}
-.player video{display:block;width:100%;aspect-ratio:16/9}
-/* for who */
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
-.who div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
-.who b{display:block;font-size:19px;margin-bottom:6px}.who p{margin:0;color:var(--mute);font-size:16px}
-/* days */
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
-.day{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
-.day h3{margin:0 0 10px;font-size:19px}.day h3 span{color:var(--mute);font-weight:500;font-size:15px;margin-left:6px}
-.les{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
-.les img{width:112px;aspect-ratio:16/9;border-radius:9px;object-fit:cover;flex:none}
-.les b{display:block;font-size:15px;line-height:1.25}.les span{font-size:13px;color:var(--mute)}
-/* proof */
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 10px;margin-top:26px}
-.vir{flex:0 0 200px;scroll-snap-align:start;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
-.vir img{display:block;width:100%;aspect-ratio:238/274;object-fit:cover}
-.vir figcaption{padding:10px 12px 12px;font-size:14px;color:var(--mute);background:#0d0a1f}.vir figcaption b{display:block;color:var(--ink);font-size:20px}
-.nav{display:flex;gap:8px;margin-top:8px}.nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-/* offer */
-.offer{max-width:760px;margin:0 auto;border-radius:28px;padding:clamp(26px,4vw,44px);background:linear-gradient(160deg,rgba(74,31,196,.55),rgba(11,58,133,.55));border:1px solid rgba(160,124,255,.5);box-shadow:0 0 70px rgba(139,61,255,.3);text-align:center}
-.offer ul{list-style:none;padding:0;margin:22px auto;max-width:460px;text-align:left;display:grid;gap:10px}
-.offer li{display:flex;gap:12px}.offer li::before{content:"✓";color:#8ff7c0;font-weight:900}
-.big{font-size:clamp(56px,8vw,84px);font-weight:900;line-height:1;letter-spacing:-.04em;margin:8px 0 6px;white-space:nowrap}
-/* faq */
-.faq{max-width:820px;margin:26px auto 0;display:grid;gap:12px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 22px}
-summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:20px 30px 20px 0;position:relative}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:0;top:16px;font-size:24px;color:var(--cy)}
-details[open] summary::after{content:"–"}details p{margin:0 0 20px;color:var(--mute)}
-footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}footer img{width:38px;height:38px;border-radius:50%}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;gap:14px;padding:12px max(5vw,16px);background:rgba(5,3,15,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.bar b{font-size:20px;white-space:nowrap}.bar .buy{margin-left:auto;min-height:50px;padding:0 20px;font-size:16px}
-@media(max-width:900px){.hero,.prev{grid-template-columns:minmax(0,1fr)}.fan{order:-1;height:clamp(330px,80vw,460px)}}
-@media(max-width:700px){.bar{display:flex}.buy.hb{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.buy{transition:none}}
+.top b{display:block;font-size:17px;line-height:1.2}.top span{font-size:13px;color:var(--mute)}
+.banner{display:block;text-align:center;font-size:13px;font-weight:800;color:#06222e;background:linear-gradient(90deg,#7ff6ff,#c9a4ff);padding:9px 12px;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.stats b{display:block;font-size:clamp(20px,5.4vw,28px);font-weight:900;letter-spacing:-.02em;white-space:nowrap}.stats span{font-size:12px;color:var(--mute)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--mute)}
+.trust span::before{content:"✓ ";color:#8ff7c0;font-weight:900}
+.reels{position:relative;width:min(100%,330px);margin:30px auto 0;aspect-ratio:9/16;border-radius:34px;overflow:hidden;border:3px solid rgba(170,150,255,.55);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(139,61,255,.35);background:#000}
+.reels>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reels .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 55%,rgba(0,0,0,.85))}
+.reels .tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;background:rgba(139,61,255,.85);padding:5px 10px;border-radius:9px}
+.reels .side{position:absolute;right:10px;bottom:90px;display:grid;gap:14px;text-align:center;font-size:12px;font-weight:700}
+.reels .side i{display:block;font-style:normal;font-size:24px}
+.reels .bt{position:absolute;left:14px;right:60px;bottom:16px;font-size:13px}
+.reels .bt b{display:flex;align-items:center;gap:8px;font-size:14px}.reels .bt img{width:28px;height:28px;border-radius:50%}
+.reels .views{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(5,3,15,.82);border:1px solid rgba(62,240,255,.6);border-radius:16px;padding:12px 18px;text-align:center;white-space:nowrap;box-shadow:0 0 30px rgba(62,240,255,.35)}
+.reels .views b{display:block;font-size:30px;font-weight:900;line-height:1}
+.prof{background:#0d0a1f;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:22px}
+.ph{display:flex;align-items:center;gap:16px}.ph img{width:76px;height:76px;border-radius:50%;flex:none}
+.ph b{font-size:18px}.bio{font-size:14px;line-height:1.45;margin:12px 0 0;color:#e8e4ff}
+.pbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.pbtn span{background:#3d7bff;border-radius:10px;text-align:center;padding:8px;font-weight:700;font-size:14px}.pbtn span+span{background:rgba(255,255,255,.1)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:16px;border-radius:12px;overflow:hidden}
+.grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.top5{display:grid;gap:10px;margin:20px 0}
+.t5{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px 10px 10px}
+.t5 img{width:52px;height:68px;border-radius:9px;object-fit:cover;object-position:top;flex:none}
+.t5 em{font-style:normal;font-weight:900;color:var(--cy);width:22px;flex:none}.t5 span{flex:1;font-weight:600;font-size:15px;line-height:1.3}.t5 b{white-space:nowrap;font-size:17px}
+.step{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:12px}
+.step b.n{flex:none;font-size:28px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--cy);line-height:1}
+.step h3{margin:0 0 4px;font-size:19px}.step p{margin:0;color:var(--mute);font-size:15px}
+.nope{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:18px}
+.nope span{background:rgba(255,94,122,.08);border:1px solid rgba(255,94,122,.4);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
+.nope span::before{content:"✕ ";color:#ff7d94;font-weight:900}
+.offer{background:linear-gradient(160deg,rgba(74,31,196,.6),rgba(11,58,133,.6));border:1px solid rgba(160,124,255,.55);border-radius:28px;padding:24px 20px;box-shadow:0 0 70px rgba(139,61,255,.3)}
+.ofh{display:flex;align-items:center;gap:14px}.ofh img{width:64px;height:64px;border-radius:50%}
+.inc{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.inc li{display:flex;gap:12px;background:rgba(5,3,15,.4);border-radius:14px;padding:12px 14px}
+.inc li i{font-style:normal;font-size:22px;flex:none}.inc li b{display:block}.inc li span{font-size:14px;color:var(--mute)}
+.pr{text-align:center;margin:8px 0 16px}.pr small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#bff8ff}
+.pr b{display:block;font-size:clamp(54px,15vw,72px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:6px 0;white-space:nowrap}
+.pay{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}.pay span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 18px;margin-top:10px}
+summary{cursor:pointer;list-style:none;font-weight:700;padding:18px 28px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--cy)}
+details[open] summary::after{content:"–"}details p{color:var(--mute);margin:0 0 18px}
+footer{padding:30px 0 120px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(5,3,15,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s}
+.bar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar img{width:38px;height:38px;border-radius:50%}.bar .buy{min-height:50px;font-size:16px}
+.bar button{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;color:var(--mute);font-size:20px;flex:none}
+.bar.off{transform:translateY(110%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap top"><img src="img/logo.png" alt="Logo NEO AI"><b>Método NEO IA</b><a class="small" href="#oferta">R$ 21,90</a></div>
+<main class="col">
+ <div class="top"><img src="img/logo.png" alt="Logo NEO AI"><div><b>Método NEO IA</b><span>@_neoai.oficial · Vídeos com IA</span></div></div>
 
-<main>
-<section class="wrap hero">
- <div>
-  <span class="pill">Curso em 7 dias · 14 aulas curtas</span>
-  <h1>Crie vídeos com IA que <span class="serif neo">viralizam</span>, sem aparecer e só com o celular</h1>
-  <p class="lead">O passo a passo completo para fazer vídeos inteiros com inteligência artificial, crescer uma página do zero e transformar seguidores em renda.</p>
-  <ul class="checks"><li>Sem mostrar o rosto e sem gravar a sua voz</li><li>Sem câmera, sem computador, sem saber editar</li><li>Do primeiro vídeo até a venda pelo link da bio</li></ul>
-  <div class="price"><a class="buy hb" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Quero começar agora →</a><div class="v">R$ 21,90 <small>pagamento único</small></div></div>
+ <div style="padding:8px 0 40px">
+  <span class="banner">🔥 83,8 MIL VIEWS EM 30 DIAS · SEM APARECER</span>
+  <h1>Vídeos com IA que <span class="serif neo">viralizam</span> e vendem por você.</h1>
+  <p class="mute">O método exato que eu uso na @_neoai.oficial: vídeos inteiros feitos com IA, pelo celular, sem mostrar o rosto, sem gravar a voz e sem editar nada. E o link na bio pra vender.</p>
+  <div class="stats"><div><b>83,8 mil</b><span>views em 30 dias</span></div><div><b>25,7 mil</b><span>em 1 só vídeo</span></div><div><b>14</b><span>aulas em 7 dias</span></div></div>
+  <a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Quero começar agora · R$ 21,90</a>
+  <div class="trust"><span>Acesso imediato</span><span>Pix, cartão ou boleto</span><span>Pagamento único</span></div>
+  <div class="reels" aria-label="Vídeo real da página com 25,7 mil visualizações">
+   <img src="img/viral2.jpg" alt="Vídeo 1 minuto de olhos fechados">
+   <div class="sh"></div><span class="tag">🤖 100% IA · sem aparecer</span>
+   <div class="views"><b>25,7 mil</b><span class="small" style="color:#cfeaff">visualizações</span></div>
+   <div class="side"><div><i>❤️</i>curtidas</div><div><i>💬</i>comentários</div><div><i>↗️</i>envios</div></div>
+   <div class="bt"><b><img src="img/logo.png" alt="">_neoai.oficial</b>Quase ninguém aguenta 1 minuto de olhos fechados…</div>
+  </div>
  </div>
- <div class="fan" aria-label="Vídeos reais da página @_neoai.oficial">
-  <div class="ph"><img src="img/viral0.jpg" alt="Vídeo Pra que lado ele gira"><b>👁 18,5 mil</b></div>
-  <div class="ph"><img src="img/viral2.jpg" alt="Vídeo 1 minuto de olhos fechados"><b>👁 25,7 mil</b></div>
-  <div class="ph"><img src="img/viral1.jpg" alt="Vídeo Fala a cor, não a palavra"><b>👁 15,3 mil</b></div>
-  <div class="stat"><strong>83,8 mil</strong><span>visualizações em 30 dias na @_neoai.oficial</span></div>
- </div>
-</section>
 
-<section class="band" style="padding-top:0"><div class="wrap prev">
- <div class="player"><video controls playsinline preload="metadata" poster="img/aula1.jpg" src="v/aula1.mp4"></video></div>
- <div>
-  <h2>Assista à primeira aula <span class="serif neo">de graça</span></h2>
-  <p class="lead">É assim que são todas as aulas: curtas, diretas e feitas com o próprio método. Você assiste com o celular na mão e vai fazendo junto.</p>
-  <p style="margin-top:22px"><a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Liberar as 14 aulas →</a></p>
- </div>
-</div></section>
+ <section>
+  <h2>Página real. <span class="serif neo">Números reais.</span></h2>
+  <p class="mute">Esse é o perfil onde eu aplico o método. Todos os vídeos foram feitos com IA: roteiro, voz e cenas.</p>
+  <div class="prof">
+   <div class="ph"><img src="img/logo.png" alt=""><div><b>_neoai.oficial</b><div class="small">Criador de conteúdo digital</div></div></div>
+   <p class="bio">🚀 Transformando imaginação em realidade.<br>🎬 Vídeos e animações criados com IA.<br>🌌 Histórias, criatividade e tecnologia.<br>✨ O futuro ganha vida aqui!</p>
+   <div class="pbtn"><span>Seguir</span><span>Mensagem</span></div>
+   <div class="grid">
+    <img src="img/viral0.jpg" alt="Pra que lado ele gira?"><img src="img/viral1.jpg" alt="Fala a cor, não a palavra"><img src="img/viral2.jpg" alt="1 minuto de olhos fechados">
+    <img src="img/viral3.jpg" alt="Teste de memória"><img src="img/viral4.jpg" alt="Quanto tempo você segura o ar?"><img src="img/viral5.jpg" alt="Teste de atenção">
+    <img src="img/post2.jpg" alt="Vou adivinhar sua idade"><img src="img/post3.jpg" alt="Só 1% segue as duas"><img src="img/post5.jpg" alt="Do 0 ao 60">
+   </div>
+  </div>
+  <div class="stats"><div><b>83,8 mil</b><span>views em 30 dias</span></div><div><b>25,7 mil</b><span>no vídeo top</span></div><div><b>100%</b><span>feito com IA</span></div></div>
+  <h3 style="margin:26px 0 0;font-size:20px">Os vídeos que mais bombaram</h3>
+  <div class="top5">
+   <div class="t5"><em>1</em><img src="img/viral2.jpg" alt=""><span>1 minuto de olhos fechados</span><b>25,7 mil</b></div>
+   <div class="t5"><em>2</em><img src="img/viral0.jpg" alt=""><span>Pra que lado ele gira?</span><b>18,5 mil</b></div>
+   <div class="t5"><em>3</em><img src="img/viral1.jpg" alt=""><span>Fala a cor, não a palavra</span><b>15,3 mil</b></div>
+   <div class="t5"><em>4</em><img src="img/viral4.jpg" alt=""><span>Quanto tempo você segura o ar?</span><b>9.263</b></div>
+   <div class="t5"><em>5</em><img src="img/viral5.jpg" alt=""><span>Teste de atenção</span><b>3.119</b></div>
+  </div>
+  <p class="small">Visualizações do Instagram da @_neoai.oficial em 28/11/2026. Todos os vídeos têm menos de 2 minutos e foram feitos com IA.</p>
+  <a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Quero fazer igual · R$ 21,90</a>
+ </section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
- <h2>Pra quem é o Método NEO IA</h2>
- <p class="lead">Se você se encaixa em pelo menos um desses, o método foi feito pra você.</p>
- <div class="who">
-  <div><b>Tem vergonha de aparecer</b><p>Quer ter uma página, mas não quer mostrar o rosto nem gravar a voz.</p></div>
-  <div><b>Só tem o celular</b><p>Sem câmera, sem microfone, sem computador e sem programa de edição.</p></div>
-  <div><b>Posta e ninguém vê</b><p>Já tentou, mas os vídeos não passam de poucas visualizações.</p></div>
-  <div><b>Quer uma renda extra</b><p>Quer aprender a vender pelo link da bio, como afiliado ou com o seu próprio produto.</p></div>
- </div>
-</div></section>
+ <section>
+  <h2>O método: 3 passos. <span class="serif neo">Tudo pelo celular.</span></h2>
+  <div class="step"><b class="n">01</b><div><h3>Faça os vídeos</h3><p>A IA escreve o roteiro, narra com uma voz que parece gente e monta as cenas 3D com legenda. Você recebe o vídeo pronto.</p></div></div>
+  <div class="step"><b class="n">02</b><div><h3>Gere audiência</h3><p>Os formatos e assuntos que viralizam, a postagem do jeito certo e um perfil que transforma quem assiste em seguidor.</p></div></div>
+  <div class="step"><b class="n">03</b><div><h3>Venda pelo link da bio</h3><p>Como afiliado ou com o seu próprio produto, com stories que vendem todo dia.</p></div></div>
+  <h3 style="margin:26px 0 0;font-size:20px">Você não precisa de:</h3>
+  <div class="nope"><span>Computador</span><span>Câmera</span><span>Gravar a voz</span><span>Mostrar o rosto</span><span>Saber editar</span></div>
+ </section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
- <h2>O que você vai aprender em <span class="serif neo">7 dias</span></h2>
- <p class="lead">Duas aulas por dia, de cerca de 1 minuto cada. Cada aula prepara a próxima.</p>
- <div class="days" id="days"></div>
-</div></section>
+ <section id="oferta">
+  <h2>Sua vez. Tudo o que eu uso na página, <span class="serif neo">por menos que um lanche.</span></h2>
+  <div class="offer">
+   <div class="ofh"><img src="img/logo.png" alt=""><div><b style="font-size:20px">Método NEO IA</b><div class="small" style="color:#cfeaff">Acesso completo pela Kiwify</div></div></div>
+   <div class="stats" style="margin:18px 0 0"><div><b>83,8 mil</b><span>views em 30 dias</span></div><div><b>25,7 mil</b><span>em 1 vídeo</span></div><div><b>7 dias</b><span>de método</span></div></div>
+   <ul class="inc">
+    <li><i>🎬</i><div><b>14 videoaulas curtas</b><span>Cerca de 1 minuto cada, 2 por dia. Você assiste e já faz junto.</span></div></li>
+    <li><i>🤖</i><div><b>Roteiro, voz e cenas 3D com IA</b><span>Passo a passo, do assunto ao vídeo pronto com legenda.</span></div></li>
+    <li><i>🚀</i><div><b>Os formatos que viralizam</b><span>Testes de concentração, conteúdo útil e curiosidades.</span></div></li>
+    <li><i>📈</i><div><b>Postagem, algoritmo e métricas</b><span>Como postar, o que o algoritmo entrega e como repetir o que dá certo.</span></div></li>
+    <li><i>💸</i><div><b>Da audiência à venda</b><span>Produto, link da bio e stories que vendem.</span></div></li>
+   </ul>
+   <div class="pr"><small>PAGAMENTO ÚNICO</small><b>R$ 21,90</b><span class="small" style="color:#cfeaff">Menos de R$ 1,60 por aula · sem mensalidade</span></div>
+   <a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">QUERO MEU ACESSO AGORA →</a>
+   <p class="small" style="text-align:center;margin:12px 0 0;color:#cfeaff">Acesso liberado no seu e-mail logo após o pagamento</p>
+   <div class="pay"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>🔒 Compra segura Kiwify</span></div>
+  </div>
+ </section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
- <h2>Vídeos reais feitos com esse método</h2>
- <p class="lead">Todos da @_neoai.oficial, com roteiro, voz e cenas feitos por IA. As visualizações são as que aparecem no perfil.</p>
- <div class="rail" id="rail" tabindex="0"></div>
- <div class="nav"><button type="button" id="rp" aria-label="Anterior">←</button><button type="button" id="rn" aria-label="Próximo">→</button></div>
-</div></section>
+ <section>
+  <h2>Dúvidas rápidas</h2>
+  <details><summary>Preciso aparecer ou gravar a minha voz?</summary><p>Não. A narração é feita por IA e as cenas são animações 3D.</p></details>
+  <details><summary>Nunca fiz nada na internet. Eu consigo?</summary><p>Sim. O curso foi feito para iniciantes, com aulas curtas que mostram cada passo.</p></details>
+  <details><summary>Preciso de computador ou saber editar?</summary><p>Não. Dá pra fazer tudo pelo celular, e o vídeo já sai com cenas 3D e legenda.</p></details>
+  <details><summary>As ferramentas são pagas?</summary><p>Você começa no plano gratuito do Claude e do ElevenLabs. O plano pago só vale quando a página começar a dar dinheiro. Isso é explicado na Aula 2.</p></details>
+  <details><summary>Como recebo o acesso?</summary><p>A Kiwify envia o acesso para o seu e-mail logo após a confirmação do pagamento.</p></details>
+ </section>
 
-<section class="band" id="oferta" style="padding-top:0"><div class="wrap">
- <div class="offer">
-  <img src="img/logo.png" alt="" style="width:96px;height:96px;border-radius:50%;box-shadow:0 0 30px rgba(139,61,255,.7)">
-  <h2 style="margin-top:14px">Método NEO IA completo</h2>
-  <ul><li>14 aulas em vídeo, organizadas em 7 dias</li><li>Roteiro, voz e cenas 3D com IA, passo a passo</li><li>Como postar, crescer e ler as métricas</li><li>Como vender pelo link da bio</li><li>Acesso pela área de membros, quando e quantas vezes quiser</li></ul>
-  <div class="small">Tudo isso por</div>
-  <div class="big">R$ 21,90</div>
-  <div class="small" style="margin-bottom:22px">pagamento único · acesso liberado pela Kiwify</div>
-  <a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener" style="width:min(100%,420px)">Quero o Método NEO IA →</a>
- </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
- <h2 style="text-align:center">Dúvidas</h2>
- <div class="faq">
-  <details><summary>Preciso aparecer nos vídeos?</summary><p>Não. Os vídeos são feitos com IA, sem mostrar o rosto e sem gravar a sua voz.</p></details>
-  <details><summary>Preciso de computador?</summary><p>Não. O método foi pensado para quem tem só o celular.</p></details>
-  <details><summary>Preciso saber editar vídeo?</summary><p>Não. A IA monta as cenas. Você só segue as aulas e pede os ajustes conversando.</p></details>
-  <details><summary>As ferramentas são pagas?</summary><p>Você começa no plano gratuito do Claude e do ElevenLabs. Quando a sua página crescer e começar a dar dinheiro, vale passar para o plano pago. Isso é explicado na Aula 2.</p></details>
-  <details><summary>Em quanto tempo eu vejo resultado?</summary><p>Em 7 dias você termina o método com o perfil pronto e os primeiros vídeos postados. O crescimento depende da sua constância: um vídeo por vez.</p></details>
-  <details><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é confirmado, você recebe o acesso no seu e-mail pela Kiwify.</p></details>
- </div>
-</div></section>
-
-<section class="band" style="padding-top:0;text-align:center"><div class="wrap">
- <h2>Enquanto você pensa, tem gente postando vídeo com IA <span class="serif neo">todo dia</span></h2>
- <p class="lead" style="margin:0 auto 26px">O próximo pode ser o seu.</p>
- <a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Quero o Método NEO IA por R$ 21,90 →</a>
-</div></section>
+ <section style="text-align:center">
+  <h2>A próxima página que viraliza <span class="serif neo">pode ser a sua.</span></h2>
+  <p class="mute">E começa hoje, no seu celular.</p>
+  <a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Quero começar por R$ 21,90</a>
+ </section>
 </main>
 
-<footer><div class="wrap"><img src="img/logo.png" alt=""><span>Método NEO IA · @_neoai.oficial</span><span style="margin-left:auto">Pagamento processado pela Kiwify.</span></div></footer>
-<div class="bar"><div><b>R$ 21,90</b><div class="small">14 aulas · 7 dias</div></div><a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Comprar agora</a></div>
+<footer><div class="col">© 2026 Método NEO IA · @_neoai.oficial<br>Este produto não garante a obtenção de resultados. Os resultados dependem de cada pessoa.</div></footer>
+
+<div class="bar" id="bar"><div class="in"><img src="img/logo.png" alt=""><a class="buy" data-buy href="https://pay.kiwify.com.br/753X9ve" target="_blank" rel="noopener">Quero começar · R$ 21,90</a><button type="button" id="bx" aria-label="Fechar">×</button></div></div>
 
 <script>
 {
-/* Link do checkout da Kiwify: cole aqui (ex.: https://pay.kiwify.com.br/xxxxx) */
-const CHECKOUT='https://pay.kiwify.com.br/753X9ve';
-if(CHECKOUT){document.querySelectorAll('[data-buy]').forEach(a=>{a.href=CHECKOUT;a.target='_blank';a.rel='noopener';});}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DAYS=['Começando','Perfil e assunto','Roteiro e voz','Criando o vídeo','Viralizando','Crescimento','Ganhando dinheiro'];
-const L=[['Boas-vindas e o método','0:45'],['Ferramentas e quanto custam','1:03'],['Perfil que transforma view em seguidor','1:13'],['Assunto que viraliza','1:10'],['Roteiro que prende','1:10'],['A voz que parece gente','1:09'],['Gerando as cenas 3D com IA','1:08'],['Acabamento profissional','1:07'],['Formatos que viralizam','1:09'],['Postagem do jeito certo','1:09'],['Como o algoritmo distribui','1:04'],['Métricas e constância','1:06'],['Seu produto e o link da bio','1:06'],['Stories que vendem','1:08']];
-document.getElementById('days').innerHTML=DAYS.map((d,di)=>`<article class="day"><h3>Dia ${di+1}<span>${esc(d)}</span></h3>`+[0,1].map(k=>{const i=di*2+k;return `<div class="les"><img src="img/aula${i+1}.jpg" alt="" loading="lazy"><div><b>Aula ${i+1} · ${esc(L[i][0])}</b><span>${L[i][1]}${i===0?' · grátis':''}</span></div></div>`}).join('')+`</article>`).join('');
-const VIR=[['viral2','25,7 mil','1 minuto de olhos fechados'],['viral0','18,5 mil','Pra que lado ele gira?'],['viral1','15,3 mil','Fala a cor, não a palavra'],['viral4','9.263','Quanto tempo você segura o ar?'],['viral5','3.119','Teste de atenção'],['viral3','1.521','Teste de memória']];
-const rail=document.getElementById('rail');
-rail.innerHTML=VIR.map(([f,n,t])=>`<figure class="vir"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"><figcaption><b>👁 ${esc(n)}</b>${esc(t)}</figcaption></figure>`).join('');
-const step=d=>rail.scrollBy({left:d*214,behavior:'smooth'});
-document.getElementById('rp').onclick=()=>step(-1);document.getElementById('rn').onclick=()=>step(1);
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const bar=document.getElementById('bar');
+document.getElementById('bx').addEventListener('click',()=>bar.classList.add('off'));
 }
 </script>
 </body>
