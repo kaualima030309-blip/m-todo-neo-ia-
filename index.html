@@ -159,6 +159,16 @@ footer{padding:30px 0 120px;border-top:1px solid var(--line);font-size:13px;colo
 .pay span{background:rgba(5,3,15,.45);border-color:rgba(191,248,255,.35);padding:7px 14px}
 .bar{background:rgba(10,6,32,.94);border-top:1px solid rgba(170,140,255,.45);box-shadow:0 -12px 40px rgba(0,0,0,.45)}
 @media(max-width:480px){.offer .buy{font-size:18px;min-height:64px}.buy{font-size:17px}}
+
+/* faixa marquee infinita (15/12/2026) */
+.marquee{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;border-top:1px solid rgba(62,240,255,.35);border-bottom:1px solid rgba(62,240,255,.35);background:linear-gradient(90deg,rgba(4,34,77,.85),rgba(10,10,40,.9),rgba(4,34,77,.85));padding:12px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee-left 28s linear infinite}
+.marquee-set{display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap}
+.marquee-set span{font-size:15px;font-weight:800;letter-spacing:.01em;color:#eaf7ff}
+.marquee-set b{color:var(--cy)}
+@keyframes marquee-left{to{transform:translateX(-50%)}}
+@media(max-width:480px){.marquee-set{gap:32px;padding-right:32px}.marquee-set span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 </style>
 </head>
 <body>
@@ -180,6 +190,8 @@ footer{padding:30px 0 120px;border-top:1px solid var(--line);font-size:13px;colo
    <div class="side"><div><i>❤️</i>curtidas</div><div><i>💬</i>comentários</div><div><i>↗️</i>envios</div></div>
    <div class="bt"><b><span class="circ perfil" style="width:28px;height:28px;display:inline-block"></span>vocenemimaginaa.br</b>Você freia a tempo? 🚗💥 PAUSA o vídeo quando a luz de freio acender</div>
   </div></div>
+
+ <div class="marquee" aria-label="153,1 mil views em 30 dias, 648 seguidores, 23,8 mil views no vídeo top, 100% feito com IA, só com o celular, link da bio vendendo 24h, acesso na hora, Pix, cartão ou boleto"><div class="marquee-track"><div class="marquee-set"><span>👀 <b>153,1 mil</b> views em 30 dias</span><span>👥 <b>648</b> seguidores</span><span>🔥 <b>23,8 mil</b> views no vídeo top</span><span>🤖 <b>100%</b> feito com IA</span><span>📱 Só com o celular</span><span>🔗 Link da bio vendendo <b>24h</b></span><span>⚡ Acesso na hora</span><span>💳 Pix, cartão ou boleto</span></div><div class="marquee-set" aria-hidden="true"><span>👀 <b>153,1 mil</b> views em 30 dias</span><span>👥 <b>648</b> seguidores</span><span>🔥 <b>23,8 mil</b> views no vídeo top</span><span>🤖 <b>100%</b> feito com IA</span><span>📱 Só com o celular</span><span>🔗 Link da bio vendendo <b>24h</b></span><span>⚡ Acesso na hora</span><span>💳 Pix, cartão ou boleto</span></div></div></div>
 
  <section>
   <h2>Página real. <span class="serif neo">Números reais.</span></h2>
