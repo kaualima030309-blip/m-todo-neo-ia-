@@ -169,6 +169,29 @@ footer{padding:30px 0 120px;border-top:1px solid var(--line);font-size:13px;colo
 @keyframes marquee-left{to{transform:translateX(-50%)}}
 @media(max-width:480px){.marquee-set{gap:32px;padding-right:32px}.marquee-set span{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* painel do instagram + reveal ao rolar (15/12/2026) */
+.panel{margin-top:22px;background:linear-gradient(165deg,rgba(6,58,122,.55),rgba(13,10,31,.92) 55%);border:1.5px solid rgba(62,240,255,.45);border-radius:24px;padding:22px;box-shadow:0 24px 70px rgba(0,60,160,.35),inset 0 1px 0 rgba(191,248,255,.25)}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-head .circ{width:46px;height:46px;flex:none;box-shadow:0 0 18px rgba(62,240,255,.55)}
+.panel-head b{display:block;font-size:17px;line-height:1.2}.panel-head span{font-size:13px;color:#bfe9ff}
+.panel-badge{margin-left:auto;font-size:12px;font-weight:800;color:#8ff7c0;border:1px solid rgba(40,200,112,.55);border-radius:999px;padding:5px 11px;background:rgba(40,200,112,.12);white-space:nowrap}
+.panel-badge::before{content:"● ";font-size:9px;vertical-align:2px}
+.panel-main{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:18px}
+.panel-card{background:rgba(4,20,48,.62);border:1px solid rgba(62,240,255,.3);border-radius:18px;padding:18px}
+.panel-card small{display:block;font-size:13px;color:#bfe9ff;font-weight:600}
+.panel-card b.big{display:block;font-size:clamp(34px,8vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff;text-shadow:0 0 26px rgba(62,240,255,.45);white-space:nowrap}
+.panel-card .sub{font-size:13px;color:var(--mute)}
+.panel-spark{display:block;width:100%;height:44px;margin-top:10px}
+.panel-support{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.panel-support .panel-card{padding:14px;text-align:center}
+.panel-support b{display:block;font-size:clamp(19px,4.6vw,26px);font-weight:900;color:var(--cy);white-space:nowrap}
+.panel-support span{font-size:12px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+.panel-note{margin:14px 0 0;font-size:12.5px;color:var(--mute)}
+@media(max-width:560px){.panel{padding:18px 14px}.panel-main{grid-template-columns:1fr}.panel-support{gap:8px}.panel-support .panel-card{padding:12px 6px}}
+.js-reveal .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.32,1)}
+.js-reveal .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-reveal .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -204,7 +227,19 @@ footer{padding:30px 0 120px;border-top:1px solid var(--line);font-size:13px;colo
     <div class="phimg r0" role="img" aria-label="PAUSA quando o copo bater no chão"><video class="lazyvid" data-v="v/copo.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r1" role="img" aria-label="A moto vai cortar na sua frente… você freia a tempo?"><video class="lazyvid" data-v="v/freia-moto.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r2" role="img" aria-label="Você freia a tempo? Pausa quando a luz de freio acender"><video class="lazyvid" data-v="v/freia.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r3" role="img" aria-label="Desafio de ritmo com os braços cruzados"><video class="lazyvid" data-v="v/coord-parte3.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r4" role="img" aria-label="Desafio de ritmo com os dois pés"><video class="lazyvid" data-v="v/coord-parte2.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r5" role="img" aria-label="PROIBIDO responder certo"><video class="lazyvid" data-v="v/nao-responda.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r6" role="img" aria-label="Bate, bate, palma"><video class="lazyvid" data-v="v/bate-palma.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r7" role="img" aria-label="Duvido você passar do nível 4"><video class="lazyvid" data-v="v/nivel4.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phimg r8" role="img" aria-label="Duvido você achar o erro em 15 segundos"><video class="lazyvid" data-v="v/ache-erro.b64" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></div>
    </div>
   </div>
-  <div class="stats"><div><b>153,1 mil</b><span>views em 30 dias</span></div><div><b>23,8 mil</b><span>no vídeo top</span></div><div><b>648</b><span>seguidores</span></div></div>
+  <div class="panel" aria-label="Painel do Instagram da @vocenemimaginaa.br: 153.062 visualizações nos últimos 30 dias e 648 seguidores">
+   <div class="panel-head"><span class="circ perfil" role="img" aria-label="Logo da @vocenemimaginaa.br"></span><div><b>Painel do Instagram</b><span>@vocenemimaginaa.br</span></div><span class="panel-badge">últimos 30 dias</span></div>
+   <div class="panel-main">
+    <div class="panel-card"><small>Visualizações</small><b class="big">153.062</b><span class="sub">nos últimos 30 dias</span><svg class="panel-spark" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sparkfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ef0ff" stop-opacity=".35"/><stop offset="1" stop-color="#3ef0ff" stop-opacity="0"/></linearGradient></defs><path d="M0,38 C40,36 60,30 90,31 C120,32 140,22 175,20 C210,18 235,10 300,4 L300,44 L0,44 Z" fill="url(#sparkfill)"/><path d="M0,38 C40,36 60,30 90,31 C120,32 140,22 175,20 C210,18 235,10 300,4" fill="none" stroke="#3ef0ff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div class="panel-card"><small>Seguidores</small><b class="big">648</b><span class="sub">na página hoje</span></div>
+   </div>
+   <div class="panel-support">
+    <div class="panel-card"><b>23,8 mil</b><span>views no vídeo top</span></div>
+    <div class="panel-card"><b>98,9%</b><span>das views de quem não seguia</span></div>
+    <div class="panel-card"><b>10 vídeos</b><span>todos feitos com IA</span></div>
+   </div>
+   <p class="panel-note">Números do Instagram da @vocenemimaginaa.br em 15/12/2026.</p>
+  </div>
   <h3 style="margin:26px 0 0;font-size:20px">Os vídeos que mais bombaram</h3>
   <div class="top5">
    <div class="t5"><em>1</em><div class="phimg r2"></div><span>Você freia a tempo? Luz de freio</span><b>23,8 mil</b></div>
@@ -292,6 +327,19 @@ document.getElementById('bx').addEventListener('click',()=>bar.classList.add('of
   });
  },{rootMargin:'200px 0px',threshold:0.05});
  document.querySelectorAll('video.lazyvid').forEach(function(v){io.observe(v);});
+})();
+</script>
+
+<script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ var els=document.querySelectorAll('section>h2,section>p,section>h3,.prof,.panel,.t5,.step,.offer,details,.nope span');
+ if(!els.length)return;
+ document.documentElement.classList.add('js-reveal');
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+ },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+ els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=((i%3)*70)+'ms';io.observe(el);});
 })();
 </script>
 </body>
